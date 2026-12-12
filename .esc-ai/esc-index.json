@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generated_by": "esc-exec",
+  "input_digest": "sha256:06080106c46b3a5c34bf4113512681dff98315ba1e371603231a69da9c9c6b64",
+  "repository": {
+    "id": "esc-ai-bridge",
+    "purpose": "",
+    "manifest": ".esc-ai/esc-execution.yaml"
+  },
+  "components": [
+    {
+      "id": "esc-ai-bridge",
+      "purpose": "Static phone web app (Next.js static export on Firebase Hosting) that lets the operator pair escape-ai machines and approve or deny their requests with passkey signatures, end-to-end encrypted through a Firestore relay, as specified in PROTOCOL.md.",
+      "path": ".",
+      "manifest": ".esc-ai/components/esc-ai-bridge/esc-component.yaml",
+      "index": ".esc-ai/components/esc-ai-bridge/esc-index.json",
+      "routing": {
+        "domains": [],
+        "concerns": [],
+        "aliases": []
+      }
+    }
+  ]
+}

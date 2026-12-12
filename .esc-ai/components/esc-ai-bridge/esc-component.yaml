@@ -1,0 +1,23 @@
+schema_version: 1
+component:
+  id: esc-ai-bridge
+  type: npm-package
+  path: .
+  purpose: Static phone web app (Next.js static export on Firebase Hosting) that lets
+    the operator pair escape-ai machines and approve or deny their requests with passkey
+    signatures, end-to-end encrypted through a Firestore relay, as specified in PROTOCOL.md.
+build:
+  system: npm
+paths:
+  source: src
+  documentation: README.md
+  build: package.json
+  verification_profile: esc-verification-profile.yaml
+  architecture_profile: esc-architecture-profile.yaml
+generation:
+  generator: esc-exec
+  sources:
+  - package.json
+architecture:
+  profile_ids:
+  - PLAT-WEB-NEXT

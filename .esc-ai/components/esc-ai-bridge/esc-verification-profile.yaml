@@ -1,0 +1,38 @@
+schema_version: 1
+profile:
+  id: esc-ai-bridge-verification
+  component: esc-ai-bridge
+gates:
+  focused:
+  - id: esc-ai-bridge-focused-tests
+    command:
+    - npm
+    - run
+    - test
+    - --
+    - '{test_filter}'
+    requires:
+    - test_filter
+  component:
+  - id: esc-ai-bridge-typecheck
+    command:
+    - npm
+    - run
+    - typecheck
+  - id: esc-ai-bridge-lint
+    command:
+    - npm
+    - run
+    - lint
+  - id: esc-ai-bridge-tests
+    command:
+    - npm
+    - run
+    - test
+  impact: []
+  final:
+  - id: esc-ai-bridge-build
+    command:
+    - npm
+    - run
+    - build

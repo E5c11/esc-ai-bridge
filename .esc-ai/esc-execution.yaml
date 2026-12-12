@@ -1,0 +1,14 @@
+schema_version: 1
+repository:
+  id: esc-ai-bridge
+  type: npm-package
+components:
+- id: esc-ai-bridge
+  manifest: .esc-ai/components/esc-ai-bridge/esc-component.yaml
+generation:
+  generator: esc-exec
+  sources:
+  - package.json
+worktree_setup:
+- - npm
+  - ci

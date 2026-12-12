@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "generated_by": "esc-exec",
+  "input_digest": "sha256:422f31aa4aa2ee22c3affe1a02b13bb30a6921bc4611a3e2b3cfdeecaf7f213d",
+  "repository": "esc-ai-bridge",
+  "nodes": [
+    {
+      "id": "esc-ai-bridge",
+      "project": null,
+      "manifest": ".esc-ai/components/esc-ai-bridge/esc-component.yaml"
+    }
+  ],
+  "edges": []
+}
