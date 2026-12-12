@@ -1,0 +1,33 @@
+schema_version: 1
+task:
+  id: bridge-sign-in-and-pairing
+  title: Build Google sign-in and the /pair page from PROTOCOL.md 'Pairing' and 'Passkeys
+  objective: 'Build Google sign-in and the /pair page from PROTOCOL.md ''Pairing''
+    and ''Passkeys'': initialise Firebase from the public web config (projectId esc-ai-bridge),
+    read the pairing fragment, show machine name and check code for the operator to
+    compare, create this phone''s passkey (ES256 only, userVerification required)
+    and VAPID key pair once and keep them with each machine''s pairing key in IndexedDB
+    (pairing key non-extractable), then write the machines/{m} document and the sealed
+    phone record using src/lib/protocol.'
+  repository: esc-ai-bridge
+  status: ready
+  work_type: feature
+  initiative:
+    id: bridge-sign-in-and-pairing
+    depends_on:
+    - esc-ai-bridge/bridge-protocol-core
+scope:
+  components:
+  - esc-ai-bridge
+completion_conditions:
+- Opening /pair with a valid fragment while signed out asks for Google sign-in first
+  and keeps the fragment
+- The page shows the machine name and check code and pairs only after the operator
+  confirms
+- A phone pairing a second machine reuses its passkey and VAPID key pair
+- The phone record plaintext matches PROTOCOL.md exactly (credentialId, SPKI publicKey,
+  alg -7, rpId, origin, vapid, subscription null) and is sealed with the phone AAD;
+  unit tests cover building it
+- IndexedDB access and Firebase calls sit behind small modules so the page logic is
+  unit-tested with fakes
+- npm run typecheck, npm run lint, npm run test and npm run build pass

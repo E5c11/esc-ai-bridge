@@ -1,0 +1,32 @@
+schema_version: 1
+task:
+  id: bridge-protocol-core
+  title: Implement the PROTOCOL.md v1 cryptography as a pure, tested TypeScript module
+    in
+  objective: 'Implement the PROTOCOL.md v1 cryptography as a pure, tested TypeScript
+    module in src/lib/protocol: base64url (no padding), AES-256-GCM seal/open with
+    the exact additional-data strings for phone and request records, the answer challenge,
+    the pairing check code, the pairing-URL fragment parser and request-payload validation,
+    plus cross-language test vectors in protocol/vectors.json that the Python machine
+    side will verify against.'
+  repository: esc-ai-bridge
+  status: ready
+  work_type: feature
+  initiative:
+    id: bridge-protocol-core
+    depends_on: []
+scope:
+  components:
+  - esc-ai-bridge
+completion_conditions:
+- src/lib/protocol exports b64u encode/decode, seal/open, phoneAad/requestAad, answerChallenge,
+  checkCode, parsePairingFragment and validateRequestPayload exactly as PROTOCOL.md
+  defines them
+- open() rejects tampered ciphertext, a wrong key and a wrong additional-data string,
+  with tests for each
+- validateRequestPayload rejects a payload whose request or machine id differs from
+  the document ids, an unknown version, and an expired payload, with tests
+- protocol/vectors.json holds fixed-input vectors (key, iv, aad, plaintext, sealed
+  output; challenge inputs and output; check-code input and output) and a vitest test
+  proves the module reproduces every vector
+- npm run typecheck, npm run lint, npm run test and npm run build pass

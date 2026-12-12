@@ -1,0 +1,31 @@
+schema_version: 1
+task:
+  id: bridge-pwa-and-push
+  title: 'Make the site an installable PWA with payload-less Web Push from PROTOCOL.md:
+    we'
+  objective: 'Make the site an installable PWA with payload-less Web Push from PROTOCOL.md:
+    web app manifest and icons, a service worker that shows a generic ''escape-ai
+    is waiting for your approval'' notification on push and focuses or opens the request
+    list on click, an ''Enable notifications'' action that subscribes with this phone''s
+    VAPID public key and rewrites every paired machine''s sealed phone record with
+    the subscription, and strict security headers (Content-Security-Policy limited
+    to self plus the Firebase and Google sign-in origins, no inline scripts if the
+    static export allows it) in firebase.json hosting.'
+  repository: esc-ai-bridge
+  status: ready
+  work_type: feature
+  initiative:
+    id: bridge-pwa-and-push
+    depends_on:
+    - esc-ai-bridge/bridge-requests-and-answers
+scope:
+  components:
+  - esc-ai-bridge
+completion_conditions:
+- The service worker never reads or shows request content
+- Enabling notifications updates the sealed phone record for every paired machine,
+  with tests using fakes
+- On iOS the page explains that notifications need the app added to the home screen
+- firebase.json sets Content-Security-Policy, Referrer-Policy no-referrer, X-Content-Type-Options
+  nosniff and Permissions-Policy, and the built site works under them
+- npm run typecheck, npm run lint, npm run test and npm run build pass
