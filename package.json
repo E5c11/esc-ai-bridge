@@ -7,7 +7,8 @@
     "build": "next build",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-esc-ai-bridge \"vitest run --config vitest.rules.config.mts\""
   },
   "dependencies": {
     "next": "16.5.1",
@@ -15,12 +16,15 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "firebase": "^13.5.0",
+    "firebase-tools": "^15.39.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
