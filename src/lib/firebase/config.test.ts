@@ -5,6 +5,7 @@ describe("firebase web config", () => {
   it("targets the esc-ai-bridge project", () => {
     expect(firebaseWebConfig.projectId).toBe("esc-ai-bridge");
     expect(firebaseWebConfig.authDomain).toBe("esc-ai-bridge.firebaseapp.com");
+    expect(missingFirebaseConfig()).toEqual([]);
   });
 
   it("refuses to start with an incomplete config", () => {

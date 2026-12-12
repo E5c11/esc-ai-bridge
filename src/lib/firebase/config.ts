@@ -5,14 +5,13 @@ import type { FirebaseOptions } from "firebase/app";
  * secrets: they identify the project to Firebase; access is enforced by firestore.rules. Self-hosters replace them
  * with their own project's web config (Firebase console → Project settings → Your apps → Web app).
  *
- * `apiKey` and `appId` are only known once the project's web app is registered; until then they are empty and
- * {@link assertFirebaseConfigured} stops the app with a clear message instead of talking to the wrong project.
+ * {@link assertFirebaseConfigured} stops the app with a clear message if a self-hoster leaves a value empty.
  */
 export const firebaseWebConfig = {
-  apiKey: "",
+  apiKey: "AIzaSyA0_HLtjyD44dGU6LkZYJw_rsu5g0_DF4s",
   authDomain: "esc-ai-bridge.firebaseapp.com",
   projectId: "esc-ai-bridge",
-  appId: "",
+  appId: "1:474034973410:web:6995b9714b3200785bccbb",
 } as const satisfies FirebaseOptions;
 
 export type FirebaseWebConfig = typeof firebaseWebConfig;
