@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "esc-exec",
-  "input_digest": "sha256:422f31aa4aa2ee22c3affe1a02b13bb30a6921bc4611a3e2b3cfdeecaf7f213d",
+  "input_digest": "sha256:24bc96dbb161598bd1ea9caba33ce9ccc491c77299147db07906d092b4d9eb9e",
   "repository": "esc-ai-bridge",
   "nodes": [
     {
