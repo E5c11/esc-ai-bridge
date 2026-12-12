@@ -36,3 +36,8 @@ gates:
     - npm
     - run
     - build
+  - id: esc-ai-bridge-firestore-rules
+    command:
+    - npm
+    - run
+    - test:rules
