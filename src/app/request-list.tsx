@@ -27,6 +27,12 @@ export default function RequestList() {
 
   useEffect(() => {
     void Promise.resolve().then(load);
+    // A notification click brings this list back to the front: show what is waiting now.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, [load]);
 
   if (state.kind === "loading") return <p className="mt-6 text-sm">Loading requests…</p>;
