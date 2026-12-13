@@ -91,8 +91,14 @@ The machine creates `machines/{machineUid}/requests/{requestId}`
  "title": "ampm-backend: commands changed since approval",
  "repository": "ampm-backend", "state": "changed",
  "lines": ["~ gate unit: ./gradlew test -> ./gradlew test --offline", "+ ..."],
+ "fingerprint": "<sha256 hex of the command surface shown>",
  "created": "<ISO 8601>", "expires": "<ISO 8601>"}
 ```
+
+`fingerprint` binds the signed bytes to the exact command surface the machine computed and showed: on a verified
+approval the machine records that surface only if the repository still has it. The phone doesn't need to read it;
+it is covered by the signature because the challenge hashes the whole plaintext. A phone ignores fields it
+doesn't know.
 
 The phone shows a request only after it opened, its `request` and `machine` equal the document's ids, and it has
 not expired. It renders `lines` as plain text (never as HTML).
