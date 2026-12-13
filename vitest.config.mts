@@ -8,6 +8,6 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   test: {
-    exclude: [...configDefaults.exclude, "tests/rules/**"],
+    exclude: [...configDefaults.exclude, "tests/rules/**", ".esc-ai/**"],
   },
 });

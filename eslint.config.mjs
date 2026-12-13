@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
+    // escape-ai task worktrees: each is checked in its own run.
+    ".esc-ai/**",
     "build/**",
     "next-env.d.ts",
   ]),

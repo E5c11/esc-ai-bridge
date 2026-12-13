@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/csp.mjs out",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-esc-ai-bridge \"vitest run --config vitest.rules.config.mts\""
   },
