@@ -1,6 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { PhoneIdentity } from "@/lib/device/types";
 import type { Decision } from "@/lib/protocol";
@@ -9,6 +10,9 @@ import { visibleText } from "@/lib/requests/display";
 import { parseRequestLink } from "@/lib/requests/list";
 import { openRequest, type OpenedRequest, type RequestView as View } from "@/lib/requests/open";
 import { browserServices, startupMessage } from "../browser-services";
+
+/** How long the "sent" message stays before the page returns to the requests. */
+const RETURN_AFTER_MS = 1500;
 
 type State =
   | { kind: "loading" }
@@ -58,6 +62,14 @@ export default function RequestView() {
       cancelled = true;
     };
   }, [params]);
+
+  // Once an answer is sent there is nothing left to do here: show that it went, then return to the requests.
+  const router = useRouter();
+  useEffect(() => {
+    if (progress.kind !== "sent") return;
+    const timer = setTimeout(() => router.replace("/"), RETURN_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [progress.kind, router]);
 
   // A clock for the expiry check on screen; answerRequest checks again when signing.
   useEffect(() => {
@@ -145,7 +157,11 @@ export default function RequestView() {
       {progress.kind === "sent" && (
         <p>
           {progress.decision === "approve" ? "Approval" : "Denial"} sent. Your machine checks the signature and acts on
-          it.
+          it. Returning to{" "}
+          <Link className="underline" href="/" replace>
+            your requests
+          </Link>
+          …
         </p>
       )}
       {progress.kind === "failed" && <p className="text-red-700">{progress.message}</p>}
