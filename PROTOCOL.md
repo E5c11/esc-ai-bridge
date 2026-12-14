@@ -42,7 +42,7 @@ the machine (escape-ai's sandbox keeps agents away from the machine's bridge sta
 
 ## Pairing
 
-1. The machine runs `escape-ai bridge pair`. It signs in anonymously (Firebase Auth REST), generates `K`
+1. The machine runs `esc-exec bridge pair`. It signs in anonymously (Firebase Auth REST), generates `K`
    (32 random bytes) and shows a QR code for:
 
    ```

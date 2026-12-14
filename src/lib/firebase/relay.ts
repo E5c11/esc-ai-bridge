@@ -2,7 +2,6 @@ import {
   collection,
   deleteDoc,
   doc,
-  FirestoreError,
   getDoc,
   getDocs,
   getFirestore,
@@ -18,6 +17,15 @@ import type { PairingRelay } from "@/lib/pairing/relay";
 import type { AnswerFields, RequestDoc, RequestRelay } from "@/lib/requests/relay";
 import { firebaseApp } from "./app";
 
+/**
+ * True for Firestore's permission-denied error. Tested by `code`, never `instanceof FirestoreError`: the base
+ * FirebaseError constructor resets the prototype of every instance to its own, so a real Firestore error is never an
+ * `instanceof FirestoreError`.
+ */
+export function isPermissionDenied(error: unknown): boolean {
+  return typeof error === "object" && error !== null && (error as { code?: unknown }).code === "permission-denied";
+}
+
 async function readMachineOwner(machineUid: string): Promise<string | null> {
   try {
     const snapshot = await getDoc(doc(getFirestore(firebaseApp()), "machines", machineUid));
@@ -25,7 +33,7 @@ async function readMachineOwner(machineUid: string): Promise<string | null> {
     return typeof owner === "string" ? owner : null;
   } catch (error) {
     // The rules deny reading a machine document that doesn't exist or belongs to someone else.
-    if (error instanceof FirestoreError && error.code === "permission-denied") return null;
+    if (isPermissionDenied(error)) return null;
     throw error;
   }
 }

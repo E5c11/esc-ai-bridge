@@ -15,13 +15,13 @@ export type LinkState = { ok: true; link: PairingLink } | { ok: false; message: 
 /** Reads the pairing fragment (PROTOCOL.md "Pairing" step 1) and computes its check code. */
 export async function readPairingLink(hash: string): Promise<LinkState> {
   if (hash.replace(/^#/, "") === "") {
-    return { ok: false, message: "This page needs the link from `escape-ai bridge pair`. Scan its QR code." };
+    return { ok: false, message: "This page needs the link from `esc-exec bridge pair`. Scan its QR code." };
   }
   try {
     const fragment = parsePairingFragment(hash);
     return { ok: true, link: { fragment, checkCode: await checkCode(fragment.key) } };
   } catch {
-    return { ok: false, message: "This pairing link is damaged. Run `escape-ai bridge pair` again and rescan." };
+    return { ok: false, message: "This pairing link is damaged. Run `esc-exec bridge pair` again and rescan." };
   }
 }
 
@@ -107,7 +107,7 @@ export async function pairMachine(deps: PairingDeps, input: PairInput): Promise<
       await deps.relay.createMachine(machineUid, operator.uid, machineName);
     } catch {
       throw new PairingError(
-        "The relay refused this machine. It may already be paired to another account: run `escape-ai bridge pair` again.",
+        "The relay refused this machine. It may already be paired to another account: run `esc-exec bridge pair` again.",
       );
     }
   } else if (owner !== operator.uid) {

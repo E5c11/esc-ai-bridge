@@ -53,7 +53,7 @@ export default function MachinesView() {
     <section className="mt-6 space-y-4 text-sm">
       {state.machines.length === 0 && (
         <p>
-          No machines are paired on this phone. Run <code>escape-ai bridge pair</code> on a machine and scan its QR code.
+          No machines are paired on this phone. Run <code>esc-exec bridge pair</code> on a machine and scan its QR code.
         </p>
       )}
       {failure && <p className="text-red-700">{failure}</p>}

@@ -48,7 +48,7 @@ export default function RequestList() {
       </div>
       {machines === 0 && (
         <p className="text-sm">
-          No machines are paired on this phone. Run <code>escape-ai bridge pair</code> on a machine and scan its QR code.
+          No machines are paired on this phone. Run <code>esc-exec bridge pair</code> on a machine and scan its QR code.
         </p>
       )}
       {machines > 0 && list.requests.length === 0 && list.failures.length === 0 && (

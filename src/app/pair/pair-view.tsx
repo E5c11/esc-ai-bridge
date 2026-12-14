@@ -204,7 +204,7 @@ export default function PairView() {
       return (
         <p className="mt-4 text-sm">
           Not paired. If the name or code didn&apos;t match, someone else&apos;s link may have reached you: run{" "}
-          <code>escape-ai bridge pair</code> again on your machine.
+          <code>esc-exec bridge pair</code> again on your machine.
         </p>
       );
     case "error":
