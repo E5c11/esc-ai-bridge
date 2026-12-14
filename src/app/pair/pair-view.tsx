@@ -8,6 +8,7 @@ import type { PhoneIdentity } from "@/lib/device/types";
 import { generateVapidKeyPair } from "@/lib/device/vapid";
 import { firebaseAuthGateway, type AuthGateway, type Operator } from "@/lib/firebase/auth";
 import { firestorePairingRelay } from "@/lib/firebase/relay";
+import EnableNotifications from "../machines/enable-notifications";
 import {
   LABEL_MAX,
   pairingFailureMessage,
@@ -195,6 +196,7 @@ export default function PairView() {
           <p>
             Paired <strong>{screen.machineName}</strong>. Your terminal will confirm in a moment.
           </p>
+          <EnableNotifications />
           <Link className="underline" href="/">
             Done
           </Link>

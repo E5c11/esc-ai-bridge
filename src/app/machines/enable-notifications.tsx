@@ -27,8 +27,11 @@ const EXPLAIN: Record<NotificationStatus, string> = {
   on: "Notifications are on. They never contain what a machine is asking: open this app to read it.",
 };
 
-/** The "Enable notifications" action (PROTOCOL.md "Pairing" step 4 and "Requests"). */
-export default function EnableNotifications() {
+/**
+ * The "Enable notifications" action (PROTOCOL.md "Pairing" step 4 and "Requests"). Shown on Machines, right after
+ * pairing and, while notifications are off, above the requests. `quietWhenOn` renders nothing once they are on.
+ */
+export default function EnableNotifications({ quietWhenOn = false }: { quietWhenOn?: boolean } = {}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<{ result?: EnableNotificationsResult; message?: string }>();
@@ -74,6 +77,9 @@ export default function EnableNotifications() {
   if (state.kind === "error") return <p className="text-sm text-red-700">{state.message}</p>;
   const { identity, status } = state;
   const failed = outcome?.result?.failed ?? [];
+  if (quietWhenOn && (status === "on" || status === "not-paired") && failed.length === 0 && !outcome?.message) {
+    return null;
+  }
   return (
     <section className="space-y-2 rounded border p-3 text-sm">
       <h2 className="font-semibold">Notifications</h2>

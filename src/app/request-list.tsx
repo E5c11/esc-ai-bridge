@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { visibleText } from "@/lib/requests/display";
 import { listOpenRequests, requestHref, type RequestList as Requests } from "@/lib/requests/list";
 import { browserServices, startupMessage } from "./browser-services";
+import EnableNotifications from "./machines/enable-notifications";
 
 type State = { kind: "loading" } | { kind: "error"; message: string } | { kind: "loaded"; list: Requests; machines: number };
 
@@ -40,6 +41,7 @@ export default function RequestList() {
   const { list, machines } = state;
   return (
     <section className="mt-6 space-y-4">
+      <EnableNotifications quietWhenOn />
       <div className="flex items-center">
         <h2 className="text-lg font-semibold">Requests</h2>
         <button className="ml-auto rounded border px-3 py-1 text-sm" onClick={() => void load()}>
